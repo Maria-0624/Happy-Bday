@@ -1,0 +1,150 @@
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE – desktop first, then tablet → phone → small phone
+   Base styles already use clamp() / min() / grid, so these
+   breakpoints only re-arrange layouts.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ───── envelope on tall / portrait screens ───── */
+@media (max-aspect-ratio: 1 / 1) {
+  .envelope { --u: min(100dvh, 90vw); }
+}
+
+/* ───── tablet ───── */
+@media (max-width: 960px) {
+  .final__stage { grid-template-columns: minmax(0, 0.16fr) minmax(0, 1fr) minmax(0, 0.16fr); }
+  .booth__window { height: clamp(360px, 56dvh, 520px); }
+}
+
+/* ───── stack to one column (large phones, tablets in portrait) ───── */
+@media (max-width: 820px) {
+  .birthday__grid { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .oval { width: min(86%, 400px); }
+  .letter { width: min(100%, 600px); }
+
+  .booth-page__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'gift' 'booth' 'meme'; gap: 2rem; }
+  .giftspot { width: min(100%, 440px); }
+
+  .dates__grid { grid-template-columns: minmax(0, 1fr); width: min(100%, 460px); margin: 0 auto; gap: 1.4rem; }
+  .date-card.is-selected { transform: none; }
+
+  .final__stage { grid-template-columns: minmax(0, 1fr); }
+  .final__duck { display: none; }
+  .final__collage { grid-column: 1; }
+}
+
+/* ───── phones ───── */
+@media (max-width: 560px) {
+  .page { padding-bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px)); }
+  .music__text { display: none; }
+  .music { padding-left: 10px; }
+
+  .letter__paper { padding: 2.4rem 1.5rem 1.5rem; }
+  .letter__duck { right: 1rem; }
+  .letter__gum { transform: rotate(-6deg) scale(0.85); transform-origin: left bottom; }
+
+  .booth { width: min(100%, 320px); }
+  .booth__shell { padding: 11px; }
+  .booth__window { height: min(420px, 58dvh); }
+
+  .intro__corner { width: 36vw; }
+
+  .ask__buttons { flex-direction: column; align-items: center; width: 100%; }
+  .ask__buttons .pill-btn { width: min(100%, 320px); }
+
+  .bazinga__gift { width: min(24vw, 110px); }
+  .final__heading { max-width: 14ch; }
+  .scene--treat { gap: 0.3rem; }
+}
+
+/* ───── very small phones (≤ 360px) ───── */
+@media (max-width: 360px) {
+  .birthday, .booth-page, .dates, .final { padding-left: 0.7rem; padding-right: 0.7rem; }
+  .letter__text { font-size: 0.98rem; line-height: 1.75; }
+  .nav-btn { padding-left: 1.3em; padding-right: 1.3em; }
+}
+
+/* ───── landscape phones / short screens ───── */
+@media (max-height: 520px) and (orientation: landscape) {
+  .ask__duck-wrap { width: min(34vw, 40dvh); }
+  .bazinga__duck { width: min(24vw, 36dvh); }
+  .booth__window { height: min(300px, 72dvh); }
+}
+
+/* ───── very wide screens ───── */
+@media (min-width: 1500px) {
+  .birthday, .booth-page, .dates { width: min(1280px, 100%); }
+}
+
+/* ═══════════ FIT-TO-SCREEN (desktop / laptop at 100% zoom) ═══════════
+   Sizes follow the viewport HEIGHT (dvh) so each page fits without scrolling,
+   including the Next button. Shorter than ~560px high it simply scrolls. */
+@media (min-width: 821px) {
+  .page { padding-bottom: calc(0.4rem + env(safe-area-inset-bottom, 0px)); }
+  .page--birthday { padding-bottom: 0; }
+
+  /* page 1 */
+  .birthday { min-height: 100dvh; display: flex; flex-direction: column; padding: 1.2dvh 2vw 1.4dvh; }
+  .birthday__heading { font-size: clamp(1.8rem, 7.2dvh, 4.6rem); margin-bottom: 0.8dvh; }
+  .birthday__grid { flex: 1; min-height: 0; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2.5vw; }
+  .oval { width: min(100%, 56dvh); }
+  .letter { width: min(100%, 740px); padding-top: clamp(1.8rem, 5.4dvh, 3rem); padding-bottom: 0.8rem; }
+  .letter__paper { padding: clamp(1.3rem, 3.4dvh, 2.3rem) clamp(1.4rem, 2.6vw, 2.6rem) clamp(0.9rem, 2dvh, 1.5rem); }
+  .letter__text { font-size: clamp(0.76rem, 2.05dvh, 1.1rem); line-height: 1.6; }
+  .letter__text p { margin-bottom: 0.75em; }
+  .letter__text p:last-child { font-size: 1.4em; margin-top: 0.1em; }
+  .letter__actions { margin-top: clamp(0.4rem, 1.4dvh, 1rem); padding-top: 0.5rem; }
+  .letter .nav-btn { font-size: clamp(1.3rem, 3.6dvh, 2rem); min-height: 0; }
+  .letter__duck { width: clamp(60px, 11dvh, 100px); }
+  .letter__gum svg { width: clamp(80px, 15dvh, 128px) !important; }
+
+  /* page 2 */
+  .booth-page { padding-top: 1.4dvh; padding-bottom: 0; }
+  .booth-page .page-title { font-size: clamp(1.7rem, 5.4dvh, 3rem); margin-bottom: 0.8dvh; }
+  .booth-page__grid { gap: 1dvh clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+  .booth-page__gift { align-self: end; }
+  .giftspot { width: min(100%, 50dvh); padding-top: clamp(1.2rem, 4dvh, 2.4rem); }
+  .click-here { margin-top: 0.8dvh; font-size: clamp(1.4rem, 4.2dvh, 2.4rem); }
+  .booth-page__meme { align-self: start; }
+  .meme__sticker { width: min(100%, 46dvh); }
+  .meme__caption { font-size: clamp(1.05rem, 2.8dvh, 1.5rem); }
+  .booth { width: min(100%, 340px); }
+  .booth__sign { font-size: clamp(1.1rem, 3.4dvh, 1.6rem); }
+  .booth__window { height: clamp(240px, calc(100dvh - 15.5rem), 600px); }
+  .booth-page__next { margin-top: 0.4rem; }
+  .booth-page__next .nav-btn { font-size: clamp(1.4rem, 4dvh, 2rem); min-height: 0; }
+
+  /* page 3 */
+  .dates { padding-top: 1.4dvh; padding-bottom: 0; }
+  .dates__title { font-size: clamp(1.7rem, 5.6dvh, 3.4rem); margin-bottom: 0.4dvh; }
+  .dates__sub { font-size: clamp(1.2rem, 3.4dvh, 2rem); margin-bottom: 1dvh; }
+  .date-card { padding: 0.7rem 0.9rem 0.8rem; }
+  .date-card.is-selected { transform: none; }
+  .date-card .gift { --gift-w: min(74%, 21dvh); }
+  .date-card.is-selected .date-card__stage { padding-top: min(52%, 13.5dvh); }
+  .date-card__title { margin-top: 0.4rem; font-size: clamp(1.2rem, 3.1dvh, 1.8rem); }
+  .date-card__text { font-size: clamp(0.76rem, 1.75dvh, 0.95rem); line-height: 1.45; margin-top: 0.3rem; }
+  .scene { min-height: 0; padding-top: 0.2rem; }
+  .scene--park { min-height: 0; margin-top: 0.2rem; }
+  .scene .duck { width: clamp(44px, 7dvh, 66px) !important; }
+  .scene .duck-couple { width: clamp(80px, 12dvh, 108px) !important; }
+  .scene__icon { width: clamp(22px, 3.8dvh, 36px) !important; }
+  .dates__next { min-height: 0; margin-top: 0.8dvh; padding-top: 0.6rem; }
+  .dates__next .nav-btn { font-size: clamp(1.4rem, 4dvh, 2rem); min-height: 0; }
+
+  /* page 5 */
+  .final { padding-top: 1.4dvh; padding-bottom: 0; gap: 0.4dvh; }
+  .final__heading { font-size: clamp(1.7rem, 5.8dvh, 3.8rem); }
+  .final__sub { font-size: clamp(0.95rem, 2.5dvh, 1.35rem); margin-bottom: 0; }
+  .final__stage { margin-top: 0.6dvh; }
+  .final__collage { max-width: min(100%, calc((100dvh - 14rem) * 1.17), 760px); }
+  .final__couple { display: none; }
+  .final .text-btn { font-size: clamp(1.2rem, 3dvh, 1.6rem); padding: 0.2rem 1rem; }
+}
+
+/* all screens: keep page 4 ducks within the viewport height */
+.ask__duck-wrap { width: min(68vw, 330px, 38dvh); }
+.bazinga__duck { width: min(44vw, 290px, 30dvh); }
+.bazinga__gift { width: min(25vw, 150px, 18dvh); }
+.bazinga__title { font-size: clamp(3rem, min(13vw, 14dvh), 7.4rem); }
+.bazinga__sub { font-size: clamp(1.6rem, min(5.2vw, 5.4dvh), 3rem); }
+.ask__heading { font-size: clamp(2.2rem, min(7vw, 9dvh), 4.4rem); }
